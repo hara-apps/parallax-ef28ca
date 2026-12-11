@@ -1,0 +1,13 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Параллакс · Гробовщик</title>
+<style>html,body{margin:0;height:100%;background:#111;overflow:hidden}#s{position:relative;width:100vw;
+height:100vh;overflow:hidden}#s img{position:absolute;left:-4%;top:-4%;width:108%;height:108%;object-fit:cover;
+will-change:transform;transition:transform .08s linear}p{position:fixed;bottom:8px;width:100%;text-align:center;
+color:#aaa;font:13px sans-serif;margin:0}</style></head><body><div id="s"><img src="l0.jpg" alt=""><img src="l1.png" alt=""><img src="l2.png" alt=""><img src="l3.png" alt=""></div>
+<p>Наклони телефон или поводи мышкой · Nano Banana 3</p><script>
+var L=[].slice.call(document.querySelectorAll('#s img'));function mv(x,y){L.forEach(function(e,i){var d=(i+1)*14;
+e.style.transform='translate('+(x*d)+'px,'+(y*d)+'px)';});}
+addEventListener('mousemove',function(e){mv(e.clientX/innerWidth-.5,e.clientY/innerHeight-.5)});
+addEventListener('deviceorientation',function(e){if(e.gamma!=null)mv(e.gamma/45,(e.beta-45)/45)});
+var t=0;(function a(){t+=.01;if(!window._u)mv(Math.sin(t)*.4,Math.cos(t*.7)*.2);requestAnimationFrame(a)})();
+addEventListener('pointermove',function(){window._u=1});</script></body></html>
